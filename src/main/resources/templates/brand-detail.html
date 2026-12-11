@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${brand.metaTitle}">Brand | Bold Edit LLP</title>
+    <meta name="description" th:content="${brand.metaDescription}">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    
+    <style>
+        :root {
+            --brand-accent: var(--clr-red);
+        }
+        
+        .brand-detail-page {
+            background-color: var(--clr-black);
+            color: var(--clr-ivory);
+            min-height: 100vh;
+        }
+
+        /* ░░░ HERO ░░░ */
+        .brand-hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: var(--border-thick) solid var(--clr-black);
+        }
+        
+        .brand-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        
+        .brand-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+        
+        .brand-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 90%;
+            max-width: 1200px;
+        }
+        
+        .brand-massive-name {
+            font-family: var(--font-primary);
+            font-size: clamp(4rem, 15vw, 12rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: -0.04em;
+        }
+        
+        .brand-hero-industry {
+            font-family: var(--font-accent);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--clr-red);
+        }
+
+        /* ░░░ PHILOSOPHY ░░░ */
+        .brand-story {
+            padding: 10vw 5vw;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5vw;
+            border-bottom: var(--border-thick) solid var(--clr-ivory);
+            background: var(--clr-ivory);
+            color: var(--clr-black);
+        }
+        
+        .story-left h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+        
+        .story-right p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        /* ░░░ PROJECTS ░░░ */
+        .brand-projects {
+            padding: 10vw 5vw;
+        }
+        
+        .section-header {
+            margin-bottom: 5vw;
+        }
+        
+        .section-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .brand-projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-item {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .project-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .project-item-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            z-index: 2;
+        }
+        
+        .project-item-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Theme-specific Overrides */
+        .theme-truly-bare {
+            --brand-accent: #E5DED4;
+        }
+        .theme-truly-bare.brand-detail-page {
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+        .theme-truly-bare .brand-hero {
+            border-bottom: var(--border-thick) solid #E8E4D9;
+        }
+        .theme-truly-bare .brand-hero-bg img {
+            filter: brightness(1) saturate(1);
+        }
+        .theme-truly-bare .brand-hero-industry {
+            color: #000000;
+            opacity: 0.6;
+        }
+        .theme-truly-bare .brand-massive-name {
+            color: #000000;
+        }
+        .theme-truly-bare .brand-projects-grid .project-item {
+            border: 1px solid #E8E4D9;
+        }
+        .theme-truly-bare .brand-projects-grid .project-item-title {
+            color: #FFFFFF; /* keep case study title readable over images */
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .theme-theory-of-bloom { --brand-accent: #3A4D39; }
+        .theme-plus33-paris { --brand-accent: #FFFFFF; }
+
+        @media (max-width: 768px) {
+            .brand-story { grid-template-columns: 1fr; }
+            .brand-projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body th:class="'brand-detail-page theme-' + ${brand.slug}">
+
+    <!-- Loader -->
+    <div th:replace="~{fragments/header :: page-loader(showText=false)}"></div>
+
+    <!-- Navbar -->
+    <nav th:replace="~{components/navbar :: navbar}"></nav>
+
+    <main id="mainContent">
+        
+        <!-- Hero -->
+        <section class="brand-hero">
+            <div class="brand-hero-bg">
+                <img th:src="${brand.mainImageUrl}" th:alt="${brand.name}">
+            </div>
+            <div class="brand-hero-content">
+                <span class="brand-hero-industry" th:text="${brand.industry}">Industry</span>
+                <h1 class="brand-massive-name" th:text="${brand.name}">Brand Name</h1>
+            </div>
+        </section>
+
+        <!-- Story -->
+        <section class="brand-story">
+            <div class="story-left">
+                <span class="section-label">Vision</span>
+                <h2 th:text="${brand.philosophy}">Brand Philosophy Statement</h2>
+            </div>
+            <div class="story-right">
+                <span class="section-label">The Identity</span>
+                <p th:text="${brand.description}">Detailed brand description...</p>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="brand-projects" th:if="${not #lists.isEmpty(projects)}">
+            <div class="section-header">
+                <span class="section-label">Works</span>
+                <h2 class="massive-title">CASE STUDIES.</h2>
+            </div>
+            
+            <div class="brand-projects-grid">
+                <div th:each="project : ${projects}" class="project-item">
+                    <img th:src="${project.thumbnailImageUrl}" th:alt="${project.title}">
+                    <div class="project-item-info">
+                        <span class="section-label" th:text="${project.categories}">Category</span>
+                        <h3 class="project-item-title" th:text="${project.title}">Project Title</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{components/footer :: footer}"></footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="/js/loader.js"></script>
+    <script src="/js/animations.js"></script>
+    
+    <script>
+        // Smooth scroll
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Simple hero animation
+        gsap.from(".brand-massive-name", {
+            y: 100,
+            opacity: 0,
+            duration: 1.5,
+            delay: 0.5,
+            ease: "power4.out"
+        });
+        
+        gsap.from(".brand-hero-bg img", {
+            scale: 1.2,
+            duration: 2.5,
+            ease: "power2.out"
+        });
+    </script>
+</body>
+</html>

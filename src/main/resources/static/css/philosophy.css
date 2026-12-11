@@ -1,0 +1,242 @@
+/* ══════════════════════════════════════════════════════
+   MODULE 6 — CREATIVE PHILOSOPHY / BRAND EXPERIENCE
+══════════════════════════════════════════════════════ */
+
+.philosophy-section {
+    padding: 0 7px 7px;
+    background: #0f0f0f;
+    position: relative;
+    z-index: 2;
+}
+
+.philosophy-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xl);
+}
+
+/* ── Feature Typography Block ── */
+.phil-feature-text {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--sp-lg);
+    position: relative;
+    z-index: 10;
+}
+
+.phil-massive-title {
+    font-family: var(--font-sans), 'Inter', sans-serif;
+    font-size: clamp(3rem, 7vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: #f0f0f0;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    padding: 0 40px;
+}
+
+.phil-title-line {
+    overflow: hidden;
+    padding-bottom: 0.1em;
+}
+
+.phil-title-line:nth-child(2) {
+    margin-left: 10vw;
+    color: var(--clr-ivory);
+}
+
+.phil-title-line:nth-child(3) {
+    margin-left: 5vw;
+}
+
+/* ── Asymmetrical Grid System ── */
+.phil-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 7px;
+    width: 100%;
+}
+
+/* Base Modular Panel */
+.phil-panel {
+    background: #f0f0f0;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.phil-panel:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: var(--shadow-card-hover);
+}
+
+/* ── Statement Panels ── */
+.phil-statement {
+    padding: var(--sp-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 250px;
+}
+
+.phil-statement p {
+    font-family: var(--font-sans), 'Inter', sans-serif;
+    font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #0f0f0f;
+    line-height: 1.1;
+    padding: 40px;
+}
+
+/* ── Cinematic Visual Cards ── */
+.phil-visual {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+}
+
+.phil-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(1.08);
+    transition: transform 1.8s var(--ease-luxury);
+}
+
+.phil-panel:hover .phil-visual img {
+    transform: scale(1.01);
+}
+
+/* ── Highlighted Quote Block ── */
+.phil-quote-block {
+    background-color: var(--clr-black);
+    border: var(--border-gold);
+    color: var(--clr-ivory);
+    padding: var(--sp-xl) var(--sp-lg);
+    grid-column: span 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--sp-md);
+    margin: var(--sp-md) 0;
+}
+
+.phil-quote-block:hover {
+    box-shadow: 0 0 0 1px var(--clr-gold), 0 30px 80px rgba(201, 168, 76, 0.2);
+    transform: scale(1.005);
+    transition: box-shadow 1.2s var(--ease-luxury), transform 1.2s var(--ease-luxury);
+}
+
+.phil-quote-text {
+    font-family: var(--font-sans), 'Inter', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #f0f0f0;
+}
+
+.phil-quote-author {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--clr-gold);
+}
+
+/* ── Floating Information Panels ── */
+.phil-info-list {
+    padding: var(--sp-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    background-color: var(--clr-ivory);
+}
+
+.phil-info-tag {
+    background-color: var(--clr-red-dark);
+    color: var(--clr-ivory);
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: var(--border-main);
+}
+
+/* ── Interactive Elements ── */
+.phil-action-icon {
+    position: absolute;
+    bottom: var(--sp-sm);
+    right: var(--sp-sm);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--clr-black);
+    color: var(--clr-ivory);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: transform var(--tr-fast);
+}
+
+.phil-panel:hover .phil-action-icon {
+    transform: scale(1.1) rotate(90deg);
+}
+
+.phil-action-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ── Layout Offsets and Spanning ── */
+.phil-col-4 { grid-column: span 4; }
+.phil-col-5 { grid-column: span 5; }
+.phil-col-6 { grid-column: span 6; }
+.phil-col-7 { grid-column: span 7; }
+.phil-col-8 { grid-column: span 8; }
+.phil-col-12{ grid-column: span 12; }
+
+.phil-offset-down { margin-top: 6vw; }
+.phil-offset-up { margin-top: -4vw; }
+
+/* Responsive Grid */
+@media (max-width: 1024px) {
+    .phil-col-4, .phil-col-5, .phil-col-6, .phil-col-7, .phil-col-8 {
+        grid-column: span 12;
+    }
+    .phil-offset-down, .phil-offset-up {
+        margin-top: 0;
+    }
+    .phil-visual {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .phil-massive-title {
+        font-size: 18vw;
+    }
+    .phil-title-line:nth-child(2),
+    .phil-title-line:nth-child(3) {
+        margin-left: 0;
+    }
+    .phil-quote-block {
+        padding: var(--sp-lg) var(--sp-sm);
+    }
+}

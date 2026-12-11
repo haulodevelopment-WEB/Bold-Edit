@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- JS — load order matters -->
+<div th:fragment="scripts">
+    <script th:src="@{/js/smooth-scroll.js}"></script>
+    <script th:src="@{/js/global.js}"></script>
+    <script th:src="@{/js/loader.js}"></script>
+    <script th:src="@{/js/navbar.js}"></script>
+    <script th:src="@{/js/animations.js}"></script>
+    <script th:src="@{/js/popup.js}"></script>
+    <script th:src="@{/js/main.js}"></script>
+
+    <!-- Fail-safe visibility script -->
+    <script>
+        window.addEventListener('load', () => {
+            // If loader still visible after 4.5s (2.4s delay + 1.4s duration + buffer), force dismiss
+            setTimeout(() => {
+                const loader = document.getElementById('pageLoader');
+                if (loader && !loader.classList.contains('done')) {
+                    console.warn('Page loader stuck. Forcing dismissal...');
+                    loader.style.transition = 'opacity 1s ease, visibility 1s';
+                    loader.style.opacity = '0';
+                    loader.style.visibility = 'hidden';
+                    loader.classList.add('done');
+                    
+                    // Force reveal hidden elements
+                    document.querySelectorAll('.line-inner').forEach(el => {
+                        el.style.transform = 'none';
+                    });
+                    document.querySelectorAll('.cta-btn, .hero-stats-card, .portfolio-card, .brand-panel, .service-card').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                }
+            }, 5000);
+        });
+    </script>
+</div>
+
+</body>
+</html>

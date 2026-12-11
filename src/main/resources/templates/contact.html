@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Contact — Bold Edit LLP</title>
+    <meta name="description" th:content="${metaDescription}">
+    <meta name="theme-color" content="#6B1421">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/typography.css}">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+    <link rel="stylesheet" th:href="@{/css/inner-navbar.css}">
+
+    <!-- Lenis & GSAP -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        .contact-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5vw;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10vw;
+            margin-top: 5vh;
+        }
+        .contact-form-area {
+            background: rgba(248, 246, 241, 0.03);
+            padding: 4rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(248, 246, 241, 0.1);
+        }
+        .form-input-group {
+            margin-bottom: 2.5rem;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(248, 246, 241, 0.2);
+            padding: 1rem 0;
+            color: var(--clr-ivory);
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            transition: border-color 0.6s var(--ease-luxury);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--clr-gold);
+        }
+        .contact-info-item {
+            margin-bottom: 4rem;
+        }
+        .info-label {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--clr-gold);
+        }
+        .info-value {
+            font-size: 2rem;
+            font-weight: 300;
+            line-height: 1.2;
+        }
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .contact-hero { height: auto; padding: 120px 5vw 80px; }
+        }
+    </style>
+</head>
+<body class="inner-page">
+
+    <div th:replace="~{fragments/header :: cursor}"></div>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: mobile-menu}"></div>
+    <div th:replace="~{fragments/header :: page-loader(showText=false)}"></div>
+
+    <main>
+        <section class="contact-hero section">
+            <div class="line-wrap">
+                <h1 class="line-inner">LET'S CREATE</h1>
+            </div>
+            <div class="line-wrap">
+                <h1 class="line-inner text-gold">TOGETHER.</h1>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info fade-up" style="opacity:0; transform: translateY(30px);">
+                    <div class="contact-info-item">
+                        <p class="info-label">General Inquiries</p>
+                        <p class="info-value">hello@boldedit.in</p>
+                    </div>
+                    <div class="contact-info-item">
+                        <p class="info-label">Studio Location</p>
+                        <p class="info-value">New Delhi,<br>India</p>
+                    </div>
+                    <div class="contact-info-item">
+                        <p class="info-label">Follow Us</p>
+                        <p class="info-value">@boldedit.studio</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-area fade-up" style="opacity:0; transform: translateY(30px);">
+                    <form id="contactForm" action="#">
+                        <div class="form-input-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="contactName" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-input-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="contactEmail" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-input-group">
+                            <label class="form-label">Tell us about your project</label>
+                            <textarea id="contactMessage" class="form-control" rows="4" placeholder="Briefly describe your vision..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-cinematic">
+                            Send Inquiry
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <div th:replace="~{fragments/scripts :: scripts}"></div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('contactName').value;
+                    const email = document.getElementById('contactEmail').value;
+                    const message = document.getElementById('contactMessage').value;
+                    
+                    const recipient = "boldeditllp@gmail.com";
+                    const subject = encodeURIComponent(`Inquiry from ${name}`);
+                    
+                    let body = `Name: ${name}\n`;
+                    body += `Email: ${email}\n\n`;
+                    body += `Message:\n${message}`;
+                    
+                    const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(body)}`;
+                    window.location.href = mailtoUrl;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

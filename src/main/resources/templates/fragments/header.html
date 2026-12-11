@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ─── Navbar ───────────────────────────────────────── -->
+<nav th:fragment="navbar" class="navbar" id="navbar">
+    <a href="/" class="nav-brand">
+        <div class="nav-brand-badge">
+            <img src="/images/logo.png" alt="Bold Edit Logo" style="height: 30px; width: auto; display: block;">
+        </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/"          class="nav-link nav-link-text">Home</a></li>
+        <li><a href="/about"     class="nav-link nav-link-text">About</a></li>
+        <li><a href="/services"  class="nav-link nav-link-text">Services</a></li>
+        <li><a href="/portfolio" class="nav-link nav-link-text">Portfolio</a></li>
+        <li><a href="/#contact"  class="nav-link nav-link-text">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>
+
+<!-- ─── Mobile Menu ──────────────────────────────────── -->
+<div th:fragment="mobile-menu" class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close-btn" id="mobileClose" aria-label="Close menu">✕</button>
+    <ul class="mobile-nav-links">
+        <li><a href="/"          class="mobile-nav-link">Home</a></li>
+        <li><a href="/about"     class="mobile-nav-link">About</a></li>
+        <li><a href="/services"  class="mobile-nav-link">Services</a></li>
+        <li><a href="/portfolio" class="mobile-nav-link">Portfolio</a></li>
+        <li><a href="/#contact"   class="mobile-nav-link">Contact</a></li>
+    </ul>
+</div>
+
+<!-- ─── Empty Custom Cursor Fragment (Prevents Template Errors) ─── -->
+<div th:fragment="cursor"></div>
+
+<!-- ─── Page Loader Fragment ─── -->
+<div th:fragment="page-loader(showText)" id="pageLoader">
+    <div class="loader-inner">
+        <div class="loader-line-wrap" th:if="${showText}">
+            <p class="loader-brand" id="loaderBrand">BOLD EDIT</p>
+        </div>
+        <p class="loader-tagline" th:if="${showText}">LLP &mdash; Creative Studio</p>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loaderBar"></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

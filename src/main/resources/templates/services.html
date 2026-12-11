@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Services — Bold Edit LLP</title>
+    <meta name="description" th:content="${metaDescription}">
+    <meta name="theme-color" content="#6B1421">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/typography.css}">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/services.css}">
+    <link rel="stylesheet" th:href="@{/css/services-page.css}">
+    <link rel="stylesheet" th:href="@{/css/inner-navbar.css}">
+
+    <!-- Lenis & GSAP -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="inner-page">
+
+    <div th:replace="~{fragments/header :: cursor}"></div>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: mobile-menu}"></div>
+    <div th:replace="~{fragments/header :: page-loader(showText=false)}"></div>
+
+    <main>
+
+    <!-- 1. Cinematic Services Hero -->
+    <section class="sp-section sp-hero" id="spHero">
+        <div class="sp-container sp-hero-grid">
+            <div class="sp-hero-left">
+                <h1 class="sp-hero-heading">
+                    <span class="sp-line-wrap"><span class="sp-line-inner">WE CREATE</span></span>
+                    <span class="sp-line-wrap"><span class="sp-line-inner sp-line-gold">VISUAL</span></span>
+                    <span class="sp-line-wrap"><span class="sp-line-inner">IMPACT.</span></span>
+                </h1>
+                <p class="sp-hero-sub">
+                    From luxury branding to cinematic production, Bold Edit LLP builds immersive brand experiences designed to influence, engage and convert.
+                </p>
+            </div>
+            <div class="sp-hero-right">
+                <img id="spHeroImg" class="sp-hero-img" src="/images/1st-section.jpeg" alt="Cinematic Visual Impact">
+                <div class="sp-hero-overlay"></div>
+            </div>
+        </div>
+        <div class="sp-hero-scroll-hint">
+            <span class="sp-scroll-line"></span>
+            <span class="sp-scroll-text">Explore Services</span>
+        </div>
+    </section>
+
+    <!-- 2. Service Philosophy Section -->
+    <section class="sp-section sp-philosophy" id="spPhilosophy">
+        <div class="sp-container">
+            <p class="sp-section-label">Our Philosophy</p>
+            <h2 class="sp-philosophy-heading">Every service we provide is an architectural pillar to your brand's legacy.</h2>
+            <p class="sp-philosophy-body">
+                We do not view services as isolated deliverables. Whether it's a high-end architectural shoot or a precision-targeted performance marketing campaign, we treat every output as a vital part of a larger cinematic universe.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Modular Services Showcase -->
+    <section class="sp-section sp-showcase" id="spShowcase">
+        <div class="sp-container">
+            <div class="sp-showcase-header">
+                <p class="sp-section-label" style="color:var(--clr-black); opacity:0.6;">Expertise</p>
+                <div class="sp-showcase-title-wrap">
+                    <span class="sp-line-wrap"><span class="sp-showcase-title" style="display:block">CINEMATIC</span></span>
+                    <span class="sp-line-wrap"><span class="sp-showcase-title" style="display:block">CAPABILITIES.</span></span>
+                </div>
+            </div>
+
+            <div class="sp-grid">
+                
+                <div th:each="service, iter : ${services}" 
+                     th:class="'sp-card ' + (${service.slug == 'jewellery'} ? 'sp-card-sm' : (${iter.count % 4 == 1 || iter.count % 4 == 0} ? 'sp-card-lg' : 'sp-card-sm'))">
+                    <div class="sp-card-img-wrap" th:if="${service.imageUrl}">
+                        <img th:src="${service.imageUrl}" th:alt="${service.title}" class="sp-card-img">
+                    </div>
+                    <div class="sp-card-content">
+                        <h3 class="sp-card-title" th:text="${service.title}">Service Title</h3>
+                        <p class="sp-card-desc" th:text="${service.description}">Description</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Cinematic Process Section -->
+    <section class="sp-section sp-process" id="spProcess">
+        <div class="sp-container">
+            <p class="sp-section-label">Creative Workflow</p>
+            <h2 class="sp-process-title">The Methodology.</h2>
+            
+            <div class="sp-process-grid">
+                <div class="sp-process-item">
+                    <div class="sp-process-num">01</div>
+                    <div class="sp-process-name">Immersion</div>
+                    <div class="sp-process-desc">Deep-diving into the brand's DNA, market position, and unarticulated aspirations.</div>
+                </div>
+                <div class="sp-process-item">
+                    <div class="sp-process-num">02</div>
+                    <div class="sp-process-name">Strategy</div>
+                    <div class="sp-process-desc">Formulating a precise visual and performance blueprint to guarantee impact.</div>
+                </div>
+                <div class="sp-process-item">
+                    <div class="sp-process-num">03</div>
+                    <div class="sp-process-name">Execution</div>
+                    <div class="sp-process-desc">Cinematic production, capturing assets with an uncompromising editorial standard.</div>
+                </div>
+                <div class="sp-process-item">
+                    <div class="sp-process-num">04</div>
+                    <div class="sp-process-name">Deployment</div>
+                    <div class="sp-process-desc">Strategic distribution across channels to maximize reach, engagement, and conversion.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Premium CTA Section -->
+    <section class="sp-section sp-cta-section" id="spCta">
+        <div class="sp-container">
+            <h2 class="sp-cta-massive">
+                <span class="sp-cta-line-wrap"><span class="sp-cta-line-inner">ELEVATE</span></span>
+                <span class="sp-cta-line-wrap"><span class="sp-cta-line-inner">YOUR</span></span>
+                <span class="sp-cta-line-wrap"><span class="sp-cta-line-inner" style="color:var(--clr-gold)">PRESENCE.</span></span>
+            </h2>
+            <p class="sp-cta-sub">
+                Partner with Bold Edit LLP to transform your brand into a cinematic experience.
+            </p>
+            <a href="/#contact" class="sp-cta-btn">
+                Initiate Project
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h12M9 3l6 6-6 6"/></svg>
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <div th:replace="~{fragments/scripts :: scripts}"></div>
+    <script th:src="@{/js/services-page.js}"></script>
+    <script th:src="@{/js/inner-navbar.js}"></script>
+
+</body>
+</html>

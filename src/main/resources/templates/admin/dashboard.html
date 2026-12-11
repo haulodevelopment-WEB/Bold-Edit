@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Bold Edit Admin</title>
+    <!-- Core CSS -->
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/typography.css}">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        body { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 2rem; 
+            cursor: none;
+        }
+        h1 { font-family: var(--font-serif); font-size: 3rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <h1>BOLD EDIT — Admin</h1>
+    <p>You are logged in successfully. Dashboard is under construction.</p>
+    <a th:href="@{/admin/logout}" class="btn-cinematic">Sign out</a>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const dot = document.querySelector('.cursor-dot');
+            const ring = document.querySelector('.cursor-ring');
+            gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(ring, { x: e.clientX, y: e.clientY, duration: 0.3 });
+        });
+        
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => document.querySelector('.cursor-ring').classList.add('expanded'));
+            el.addEventListener('mouseleave', () => document.querySelector('.cursor-ring').classList.remove('expanded'));
+        });
+    </script>
+</body>
+</html>
+

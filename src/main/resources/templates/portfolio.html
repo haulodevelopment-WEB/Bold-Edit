@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Portfolio &mdash; Bold Edit LLP</title>
+    <meta name="description" th:content="${metaDescription}">
+    <meta name="theme-color" content="#6B1421">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/typography.css}">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/portfolio.css}">
+    <link rel="stylesheet" th:href="@{/css/portfolio-page.css}">
+    <link rel="stylesheet" th:href="@{/css/home-redesign.css}">
+    <link rel="stylesheet" th:href="@{/css/inner-navbar.css}">
+
+    <!-- Lenis & GSAP -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="inner-page">
+
+    <div th:replace="~{fragments/header :: cursor}"></div>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: mobile-menu}"></div>
+    <div th:replace="~{fragments/header :: page-loader(showText=false)}"></div>
+
+    <main>
+
+    <!-- 1. INDUSTRIAL CATALOG HERO (Moved from Homepage) -->
+    <section class="industrial-catalog-section hr-section dark" id="editorial-exhibition" style="margin-top: 80px;">
+        <div class="ic-grid-container">
+            
+            <!-- 1. LEFT THIN SIDEBAR -->
+            <div class="ic-sidebar hr-fade-up">
+                <div class="ic-vertical-wrapper">
+                    <span class="ic-vert-title">EXHIBITION <span>&mdash;</span> CATALOGUE</span>
+                    <div class="ic-vert-lines">
+                        <span class="ic-line"></span>
+                        <span class="ic-line"></span>
+                        <span class="ic-line"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 1 -->
+            <div class="ic-panel ic-r1-left hr-fade-up" onclick="window.open('https://plus33.store/', '_blank')" style="cursor: pointer;">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">ARCHIVE 01</span>
+                </div>
+                <div class="ic-img-wrap">
+                    <img src="/images/plus33-cover.jpeg" alt="Plus33 Detail" class="ic-img zoom-heavy">
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r1-right hr-fade-up">
+                <div class="ic-panel-header right">
+                    <span class="ic-tiny-label">[NB&mdash;32] / SPECIALTY COFFEE</span><span class="ic-dot"></span>
+                </div>
+                <div class="ic-content top">
+                    <span class="ic-tag">SYS&mdash;01</span>
+                    <h3 class="ic-headline ic-headline-xl">PLUS33</h3>
+                    <p class="ic-subtext">Cinematic Parisian coffee brand.<br>Precision selection of premium beans. Modern artisanal roastery.</p>
+                    <a href="https://plus33.store/" target="_blank" class="ic-link">VIEW PROJECT</a>
+                </div>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="ic-panel ic-r2-mid hr-fade-up">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">VISUAL</span>
+                </div>
+                <div class="ic-content center">
+                    <p class="ic-subtext" style="text-align:center;">THE STORY OF<br>SHAPE &amp; FORM</p>
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r2-right hr-fade-up" onclick="window.open('https://theoryofbloom.com/', '_blank')" style="cursor: pointer;">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">THEORY OF BLOOM</span>
+                </div>
+                <div class="ic-img-wrap">
+                    <img src="/images/TOB.png" alt="Bloom" class="ic-img zoom-heavy">
+                </div>
+            </div>
+
+            <!-- ROW 3 -->
+            <div class="ic-panel ic-r3-left hr-fade-up">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">BOTANICAL</span>
+                </div>
+                <div class="ic-content center">
+                    <h4 class="ic-headline-sm">BOTANICAL TEA</h4>
+                    <p class="ic-subtext" style="text-align:center;">Where nature becomes ritual.</p>
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r3-mid hr-fade-up">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">MOOD</span>
+                </div>
+                <div class="ic-img-wrap">
+                    <img src="/images/philosophy-creative.jpg" alt="Mood" class="ic-img">
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r3-right hr-fade-up">
+                <div class="ic-content center">
+                    <h3 class="ic-headline">THEORY<br>OF BLOOM</h3>
+                    <a href="https://theoryofbloom.com/" target="_blank" class="ic-link">EXPLORE</a>
+                </div>
+            </div>
+
+            <!-- ROW 4 -->
+            <div class="ic-panel ic-r4-left hr-fade-up" onclick="window.open('https://www.trulybare.in/', '_blank')" style="cursor: pointer;">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">TRULY BARE</span>
+                </div>
+                <div class="ic-img-wrap">
+                    <img src="/images/Truly Bare cover.png" alt="Truly Bare" class="ic-img">
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r4-right hr-fade-up">
+                <div class="ic-panel-header right">
+                    <span class="ic-tiny-label">MINIMALISM</span><span class="ic-dot"></span>
+                </div>
+                <div class="ic-content center">
+                    <h4 class="ic-headline-sm">SKINCARE MINIMALISM</h4>
+                    <p class="ic-subtext" style="text-align:center;">Beige editorial serenity and calm luxury atmosphere.</p>
+                </div>
+            </div>
+
+            <!-- ROW 5 -->
+            <div class="ic-panel ic-r5-left-top hr-fade-up">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">STAY IN TOUCH</span>
+                </div>
+                <div class="ic-content center" style="padding: 1rem;">
+                    <button class="ic-outline-btn small" onclick="window.location='/#contact'">SUBSCRIBE</button>
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r5-left-bot hr-fade-up">
+                <div class="ic-img-wrap">
+                    <img src="/images/hero-main.jpg" alt="Detail Texture" class="ic-img zoom-heavy">
+                </div>
+            </div>
+
+            <div class="ic-panel ic-r5-right hr-fade-up" onclick="window.location='/about'" style="cursor: pointer;">
+                <div class="ic-panel-header">
+                    <span class="ic-dot"></span><span class="ic-tiny-label">STUDIO MANIFESTO</span>
+                </div>
+                <div class="ic-content bottom" style="align-items:flex-start;">
+                    <h3 class="ic-headline ic-headline-xl" style="color:var(--hr-ivory);">ARCHITECTURE<br>OF PERCEPTION</h3>
+                    <a href="/about" class="ic-link" style="color:var(--hr-ivory); border-color:var(--hr-ivory);">READ MANIFESTO</a>
+                </div>
+                <div class="ic-img-wrap" style="z-index: 1;">
+                    <img src="/images/shoot.jpeg" alt="Studio Manifesto" class="ic-img">
+                </div>
+                <!-- Dark overlay for text legibility -->
+                <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));z-index:1;pointer-events:none;"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. Editorial Portfolio Intro -->
+    <section class="pp-section pp-intro">
+        <div class="pp-container">
+            <div class="pp-intro-grid">
+                <div class="pp-intro-label">Curated Selection</div>
+                <div class="pp-intro-text">
+                    We believe every brand has a visual soul. Our portfolio is a testament to those who dare to be bold, featuring collaborations that transcend traditional boundaries of commercial art and architecture.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Category Navigation -->
+    <section class="pp-categories pp-transparent-bg">
+        <div class="pp-container">
+            <div class="pp-cat-list">
+                <button class="pp-cat-pill">Websites &amp; Apps</button>
+                <button class="pp-cat-pill">Fashion</button>
+                <button class="pp-cat-pill">Jewellery</button>
+                <button class="pp-cat-pill">Architecture</button>
+                <button class="pp-cat-pill">Editorial</button>
+                <button class="pp-cat-pill">Films</button>
+                <button class="pp-cat-pill">Campaigns</button>
+                <button class="pp-cat-pill">Luxury Products</button>
+                <button class="pp-cat-pill">Interiors</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Fullscreen Featured Projects -->
+    <section class="pp-section pp-featured pp-transparent-bg" id="ppFeatured">
+        <div class="pp-container">
+            <p class="pp-section-label" style="margin-bottom: var(--sp-xl);">Featured Exhibitions</p>
+
+            <!-- Featured: Plus33 -->
+            <div class="pp-feat-card theme-mono">
+                <div class="pp-feat-img-wrap">
+                    <img src="/images/plus33-cover.jpeg" alt="Plus33" class="pp-feat-img">
+                </div>
+                <div class="pp-feat-content">
+                    <span class="pp-feat-brand">Plus33</span>
+                    <h2 class="pp-feat-title">Artisanal<br>Coffee.</h2>
+                    <p class="pp-feat-desc">Specialty coffee brand inspired by Parisian café culture. A visual direction merging minimalist design with premium organic roasting.</p>
+                    <a href="#" class="pp-btn" style="color:var(--clr-gold); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; text-decoration:underline;">View Campaign</a>
+                </div>
+            </div>
+
+            <!-- Featured: AARWINS -->
+            <div class="pp-feat-card theme-aarwins">
+                <div class="pp-feat-img-wrap">
+                    <img src="/images/Aarwins.png" alt="AARWINS" class="pp-feat-img">
+                </div>
+                <div class="pp-feat-content">
+                    <span class="pp-feat-brand">AARWINS</span>
+                    <h2 class="pp-feat-title">Pure Coconut<br>Energy.</h2>
+                    <p class="pp-feat-desc">An immersive tropical lifestyle experience transforming natural hydration into a cinematic digital universe.</p>
+                    <a href="https://aarwins.shop" target="_blank" class="pp-btn" style="color:var(--clr-gold); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; text-decoration:underline;">View Campaign</a>
+                </div>
+            </div>
+
+            <!-- Featured: Theory of Bloom -->
+            <div class="pp-feat-card theme-bloom">
+                <div class="pp-feat-img-wrap">
+                    <img src="/images/TOB.png" alt="Theory of Bloom" class="pp-feat-img" style="filter: brightness(0.7) saturate(1.2);">
+                </div>
+                <div class="pp-feat-content">
+                    <span class="pp-feat-brand">Theory of Bloom</span>
+                    <h2 class="pp-feat-title">Botanical<br>Tea.</h2>
+                    <p class="pp-feat-desc">Luxury organic loose-leaf tea brand. A sensory visual direction highlighting organic botanicals and the elegant art of tea ritual.</p>
+                    <a href="#" class="pp-btn" style="color:var(--clr-gold); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; text-decoration:underline;">View Campaign</a>
+                </div>
+            </div>
+
+            <!-- Featured: Truly Bare -->
+            <div class="pp-feat-card theme-ivory">
+                <div class="pp-feat-img-wrap">
+                    <img src="/images/Truly Bare cover.png" alt="Truly Bare" class="pp-feat-img">
+                </div>
+                <div class="pp-feat-content">
+                    <span class="pp-feat-brand">Truly Bare</span>
+                    <h2 class="pp-feat-title">Skincare<br>Luxury.</h2>
+                    <p class="pp-feat-desc">A soft, editorial atmosphere defining the essence of calm luxury. We captured the organic textures and beige minimalism that defines Truly Bare's ethos.</p>
+                    <a href="#" class="pp-btn" style="color:var(--clr-gold); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; text-decoration:underline;">View Campaign</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Cinematic Gallery Grid -->
+    <section class="pp-section pp-gallery" id="ppGallery">
+        <div class="pp-container">
+            
+            <!-- Editorial Intro for Archive -->
+            <div class="pp-archive-intro hr-fade-up">
+                <div class="pp-archive-intro-top">
+                    <span class="pp-archive-label">CURATED ARCHIVE</span>
+                    <span class="pp-archive-meta">VOL. 01 &mdash; BOLD EDIT</span>
+                </div>
+                <h2 class="pp-archive-headline">ARCHITECTURE, EMOTION, AND VISUAL STORYTELLING.</h2>
+                <div class="pp-archive-footer">
+                    <p class="pp-archive-subtext">A collection of selected works defining modern luxury.</p>
+                    <div class="pp-archive-lines">
+                        <span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pp-gallery-grid">
+                
+                <!-- If projects exist in DB, loop them. If not, fallback to static grid for presentation -->
+                <div th:if="${projects != null}" th:each="project, iterStat : ${projects}" 
+                     th:class="'pp-card ' + (${iterStat.index % 3 == 0} ? 'pp-card-lg' : (${iterStat.index % 2 == 0} ? 'pp-card-md' : 'pp-card-sm')) + (${project.slug == 'truly-bare'} ? ' pp-card-white' : '')">
+                    <img th:src="${project.thumbnailImageUrl}" th:alt="${project.title}" class="pp-card-img zoom-heavy">
+                    <div class="pp-card-overlay">
+                        <div class="pp-card-top-meta">
+                            <span class="pp-card-number" th:text="'[ARCHIVE&mdash;0' + (${iterStat.index} + 1) + ']'">[ARCHIVE&mdash;01]</span>
+                            <span class="pp-card-label">Curated Selection</span>
+                        </div>
+                        <div class="pp-card-bottom">
+                            <h3 class="pp-card-title" th:text="${project.title}">Project Title</h3>
+                            <p class="pp-card-desc" th:text="${project.description != null ? project.description : 'A cinematic exploration of form and space.'}">A cinematic exploration of form and space.</p>
+                            <span class="pp-card-cat" th:text="${project.categories}">Category</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static Fallbacks for visual completeness if DB is empty during testing -->
+                <div class="pp-card pp-card-lg" th:if="${projects == null or #lists.isEmpty(projects)}">
+                    <img src="/images/hero-main.jpg" class="pp-card-img zoom-heavy">
+                    <div class="pp-card-overlay">
+                        <div class="pp-card-top-meta">
+                            <span class="pp-card-number">[ARCHIVE&mdash;01]</span>
+                            <span class="pp-card-label">Creative Direction</span>
+                        </div>
+                        <div class="pp-card-bottom">
+                            <h3 class="pp-card-title">Midnight Couture</h3>
+                            <p class="pp-card-desc">Atmospheric fashion editorial shot in pure monochrome.</p>
+                            <span class="pp-card-cat">Fashion / Editorial</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pp-card pp-card-sm" th:if="${projects == null or #lists.isEmpty(projects)}">
+                    <img src="/images/about-team.jpg" class="pp-card-img zoom-heavy" style="filter:grayscale(1) contrast(1.2)">
+                    <div class="pp-card-overlay">
+                        <div class="pp-card-top-meta">
+                            <span class="pp-card-number">[ARCHIVE&mdash;02]</span>
+                            <span class="pp-card-label">Visual System</span>
+                        </div>
+                        <div class="pp-card-bottom">
+                            <h3 class="pp-card-title">Urban Brutalism</h3>
+                            <p class="pp-card-desc">Architectural studies of concrete and harsh shadows.</p>
+                            <span class="pp-card-cat">Architecture</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pp-card pp-card-md" th:if="${projects == null or #lists.isEmpty(projects)}">
+                    <img src="/images/JPP06459-Edit.jpg" class="pp-card-img zoom-heavy">
+                    <div class="pp-card-overlay">
+                        <div class="pp-card-top-meta">
+                            <span class="pp-card-number">[ARCHIVE&mdash;03]</span>
+                            <span class="pp-card-label">Still Life</span>
+                        </div>
+                        <div class="pp-card-bottom">
+                            <h3 class="pp-card-title">Golden Hour</h3>
+                            <p class="pp-card-desc">Luxury product showcase utilizing natural sunset hues.</p>
+                            <span class="pp-card-cat">Jewellery / Product</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <div th:replace="~{fragments/scripts :: scripts}"></div>
+    <script th:src="@{/js/portfolio-page.js}"></script>
+    <script th:src="@{/js/inner-navbar.js}"></script>
+
+</body>
+</html>
