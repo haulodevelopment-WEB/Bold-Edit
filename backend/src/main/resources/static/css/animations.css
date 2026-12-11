@@ -1,0 +1,11 @@
+﻿/* animations.css — kept minimal; GSAP handles most motion */
+
+/* Floating animation for visual panel tag */
+@keyframes float-tag {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+}
+
+.visual-overlay-tag.visible {
+    animation: float-tag 3.5s ease-in-out infinite;
+}

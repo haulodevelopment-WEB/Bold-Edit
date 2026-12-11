@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bold Edit — Luxury Creative & Digital Agency</title>
+    <meta name="description" content="Bold Edit is a luxury creative and digital agency crafting bespoke websites, brand identities, performance marketing, and editorial productions.">
+    <meta name="theme-color" content="#6B1421">
+    <link rel="canonical" href="https://boldeditllp.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boldeditllp.com/">
+    <meta property="og:title" content="Bold Edit LLP &mdash; Creative Studio">
+    <meta property="og:description"
+        content="We shape perception. Bold Edit LLP crafts cinematic storytelling, luxury branding, and creative direction for modern brands.">
+    <meta property="og:image" content="/images/hero-main.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bold Edit LLP &mdash; Creative Studio">
+    <meta name="twitter:image" content="/images/hero-main.jpg">
+
+    <!-- Preload critical assets -->
+    <link rel="preload" as="image" href="assets/images/hero-main.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/hero.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <link rel="stylesheet" href="assets/css/services.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/brands.css">
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+    <link rel="stylesheet" href="assets/css/philosophy.css">
+    <link rel="stylesheet" href="assets/css/achievements.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <link rel="stylesheet" href="assets/css/popup.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/home-redesign.css">
+
+    <!-- Lenis -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+
+
+    <!-- Page Loader -->
+    <div id="pageLoader">
+    <div class="loader-inner">
+        <div class="loader-line-wrap">
+            <p class="loader-brand" id="loaderBrand">BOLD EDIT</p>
+        </div>
+        <p class="loader-tagline">LLP &mdash; Creative Studio</p>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loaderBar"></div>
+        </div>
+    </div>
+</div>
+
+    <!-- PROJECT GATEWAY POPUP -->
+
+    <!-- Backdrop -->
+    <div id="projectPopupBackdrop" class="popup-backdrop" aria-hidden="true"></div>
+
+    <!-- Popup Container -->
+    <div id="projectPopupContainer" class="popup-container" role="dialog" aria-modal="true"
+        aria-label="Featured Projects">
+
+        <!-- Header Bar -->
+        <div class="popup-header">
+            <div class="popup-header-left">
+                <div class="popup-system-tag">
+                    <div class="popup-system-dot"></div>
+                    <span class="popup-system-label">Portfolio System</span>
+                </div>
+                <span class="popup-title-text">Selected Projects</span>
+            </div>
+            <div class="popup-header-right">
+                <div class="popup-slider-controls">
+                    <button id="popupPrevBtn" class="popup-slider-btn" aria-label="Previous project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor">
+                            <path d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button id="popupNextBtn" class="popup-slider-btn" aria-label="Next project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor">
+                            <path d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+                <span class="popup-counter">04 Projects</span>
+                <button id="popupCloseBtn" class="popup-close-btn" aria-label="Close popup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                        <path d="M6 6l12 12M6 18L18 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="popup-grid-body">
+
+            <!-- Card 1: PLUS33 -->
+            <div class="popup-project-card" data-url="https://plus33.store/">
+                <div class="card-visual">
+                    <img src="assets/images/plus33-cover.jpeg" alt="Plus33 &mdash; Parisian Artisanal Coffee" loading="lazy">
+                    <div class="card-num-tag">01 / 04</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-project-name">Plus33</div>
+                    <div class="card-project-desc">Specialty coffee roastery. Premium blends inspired by Parisian café culture and minimalist packaging.</div>
+                    <div class="card-visit-row">
+                        <span class="card-visit-label">plus33.store</span>
+                        <button class="card-visit-btn" data-url="https://plus33.store/" aria-label="Visit Plus33">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: AARWINS -->
+            <div class="popup-project-card" data-url="https://aarwins.shop">
+                <div class="card-visual">
+                    <img src="assets/images/Aarwins.png" alt="AARWINS &mdash; Premium Tropical Beverage" loading="lazy">
+                    <div class="card-num-tag">02 / 04</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-project-name">AARWINS</div>
+                    <div class="card-project-desc">Pure coconut energy. An immersive tropical lifestyle experience &amp;
+                        e-commerce ecosystem.</div>
+                    <div class="card-visit-row">
+                        <span class="card-visit-label">aarwins.shop</span>
+                        <button class="card-visit-btn" data-url="https://aarwins.shop" aria-label="Visit AARWINS">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Theory of Bloom -->
+            <div class="popup-project-card" data-url="https://theoryofbloom.com/">
+                <div class="card-visual">
+                    <img src="assets/images/TOB.png" alt="Theory of Bloom &mdash; Botanical Tea Rituals" loading="lazy">
+                    <div class="card-num-tag">03 / 04</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-project-name">Theory of Bloom</div>
+                    <div class="card-project-desc">Premium botanical tea brand. Luxury organic loose-leaf blends and sensory brewing rituals.</div>
+                    <div class="card-visit-row">
+                        <span class="card-visit-label">theoryofbloom.com</span>
+                        <button class="card-visit-btn" data-url="https://theoryofbloom.com/"
+                            aria-label="Visit Theory of Bloom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Truly Bare -->
+            <div class="popup-project-card" data-url="https://www.trulybare.in/">
+                <div class="card-visual">
+                    <img src="assets/images/Truly Bare cover.png" alt="Truly Bare &mdash; Premium Skincare" loading="lazy" style="filter: brightness(1) saturate(1);">
+                    <div class="card-num-tag">04 / 04</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-project-name">Truly Bare</div>
+                    <div class="card-project-desc">Soft skincare minimalism. Beige editorial serenity &amp; calm luxury
+                        atmosphere.</div>
+                    <div class="card-visit-row">
+                        <span class="card-visit-label">trulybare.in</span>
+                        <button class="card-visit-btn" data-url="https://www.trulybare.in/"
+                            aria-label="Visit Truly Bare">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /popup-grid-body -->
+
+        <!-- Footer Strip -->
+        <div class="popup-footer">
+            <span class="popup-footer-label">Bold Edit LLP &mdash; Creative Portfolio</span>
+            <a href="portfolio.html" class="popup-all-work-btn">
+                View All Work
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+
+    </div><!-- /popup-container -->
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close-btn" id="mobileClose" aria-label="Close menu">✕</button>
+    <ul class="mobile-nav-links">
+        <li><a href="index.html"          class="mobile-nav-link">Home</a></li>
+        <li><a href="about.html"     class="mobile-nav-link">About</a></li>
+        <li><a href="services.html"  class="mobile-nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="mobile-nav-link">Portfolio</a></li>
+        <li><a href="/#contact"   class="mobile-nav-link">Contact</a></li>
+    </ul>
+</div>
+
+    <section class="hero-section" id="hero" aria-label="Hero">
+        <div class="modular-hero-container">
+
+            <!-- ROW 1: HEADER NAV -->
+            <div class="modular-panel panel-nav">
+
+                <!-- CENTER: navigation links -->
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="index.html">HOME</a>
+                    <a href="about.html">ABOUT</a>
+                    <a href="services.html">SERVICES</a>
+                    <a href="portfolio.html">PORTFOLIO</a>
+                    <a href="/#contact">CONTACT</a>
+                </nav>
+
+                <!-- RIGHT: hamburger circle -->
+                <button class="nav-hamburger-btn" id="navToggle" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- ROW 2 COL 1: LEFT TYPOGRAPHY PANEL -->
+            <div class="modular-panel panel-left">
+                <div class="hero-logo-wrap">
+                    <img src="assets/images/new-hero-logo.png" alt="Bold Edit" class="hero-logo-large">
+                </div>
+                <p class="panel-left-sub">Creative Studio &middot; Est. 2019</p>
+            </div>
+
+            <!-- ROW 2 COL 2: CENTER MAIN IMAGE PANEL -->
+            <div class="modular-panel panel-center editorial-canvas">
+
+                <!-- AMBIENT LIGHTING -->
+                <div class="ed-ambient-light" aria-hidden="true"></div>
+
+                <!-- GRAIN TEXTURE OVERLAY -->
+                <div class="ed-grain" aria-hidden="true"></div>
+
+                <!-- LAYER 1: Expressive handwritten red script overlays -->
+                <div class="ed-script ed-script-1" aria-hidden="true">bold<br>visions</div>
+                <div class="ed-script ed-script-2" aria-hidden="true">creative<br>archive</div>
+
+                <!-- LAYER 2: Translucent atmospheric red circles -->
+                <div class="ed-circle ed-circle-1"></div>
+                <div class="ed-circle ed-circle-2"></div>
+                <div class="ed-circle ed-circle-3"></div>
+                <div class="ed-circle ed-circle-4"></div>
+
+                <!-- LAYER 3: Giant BOLD / EDIT wordstack — bleeds off edges -->
+                <div class="ed-wordstack">
+                    <span class="ed-bold">BOLD</span>
+                    <span class="ed-edit">EDIT</span>
+                </div>
+
+                <!-- LAYER 4: Scattered micro labels -->
+                <div class="ed-micro ed-micro-1" aria-hidden="true">SYS_01</div>
+                <div class="ed-micro ed-micro-2" aria-hidden="true">CATALOG</div>
+                <div class="ed-micro ed-micro-3" aria-hidden="true">EST. 2019</div>
+
+                <!-- LAYER 5: Secondary editorial info block (right side) -->
+                <div class="ed-info-block">
+                    <span class="ed-info-label">CREATIVE STUDIO</span>
+                    <span class="ed-info-text">Cinematic Storytelling<br>Luxury Branding<br>Editorial Experiences</span>
+                </div>
+
+                <!-- LAYER 6: Corner metadata -->
+                <div class="ed-corner ed-top-left">BOLD EDIT LLP</div>
+                <div class="ed-corner ed-top-right">ARCHIVE</div>
+                <div class="ed-corner ed-bot-left">FILM / DESIGN</div>
+                <div class="ed-corner ed-bot-right">DIRECTION</div>
+
+            </div>
+
+            <!-- ROW 2-3 COL 3: RIGHT STACKED PANELS -->
+            <div class="panel-right">
+                <div class="modular-panel right-box-main">
+                    <img src="assets/images/MZH07957-Edit.jpg" alt="Portfolio Archive" class="right-product-img">
+                    <div class="right-brand-logo">PORTFOLIO<br>ARCHIVE</div>
+                </div>
+                <!-- Lower right &mdash; CTA strip -->
+                <div class="modular-panel right-box-secondary" id="viewAllWorkBtn" role="button" tabindex="0"
+                    onclick="window.location='/services'" style="cursor:pointer;">
+                    <div class="secondary-box-content">
+                        <p>VIEW<br>ALL WORK</p>
+                        <svg class="view-all-arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                            fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 3 COL 1: BOTTOM LEFT PROMO -->
+            <div class="modular-panel panel-bottom-left">
+                <div class="promo-text-wrap">
+                    <h2 class="promo-title">NEW<br>DROPS</h2>
+                    <p class="promo-sub">Latest campaigns<br>&amp; editorials</p>
+                </div>
+                <div class="promo-action-box" role="button" tabindex="0" onclick="window.location='/portfolio'">
+                    <div class="shop-btn-text">
+                        <span>EXPLORE</span><br>
+                        <strong>OUR WORK</strong>
+                    </div>
+                    <div class="cart-icon">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 3 COL 2: BOTTOM CENTER IMAGE STRIP -->
+            <div class="modular-panel panel-bottom-center">
+                <img src="assets/images/philosophy-film.jpg" alt="Film &amp; Philosophy" class="bottom-bg-img">
+                <div class="bottom-overlay"></div>
+                <p class="bottom-label">FILM &amp; PHILOSOPHY &mdash; OUR STORY</p>
+            </div>
+
+            <!-- Global Grid Intersection Buttons -->
+            <div class="intersection-wrapper intersection-left">
+                <button class="edge-btn-left" id="heroScrollNextBtn" aria-label="Scroll to next section">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="intersection-wrapper intersection-center">
+                <button class="intersection-btn intersection-btn--red" id="heroPopupTrigger"
+                    aria-label="Explore Projects" aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </button>
+            </div>
+
+
+
+        </div>
+    </section>
+
+
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         HOME REDESIGN â€” NEW SECTIONS
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+
+
+
+    <!-- 1. FEATURED BRANDS SECTION -->
+    <section class="hr-brands-section hr-section" id="featured-brands">
+        <div class="hr-container">
+            <h2 class="hr-massive-heading hr-fade-up">FEATURED<br>BRANDS.</h2>
+            <div class="hr-brands-grid">
+                <!-- Card 1 -->
+                <div class="hr-brand-card hr-fade-up" onclick="window.open('https://plus33.store/', '_blank')">
+                    <img src="assets/images/plus33-cover.jpeg" alt="Plus33">
+                    <div class="hr-brand-content">
+                        <h3>PLUS33</h3>
+                        <p>Artisanal Parisian Coffee</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="hr-brand-card hr-fade-up" onclick="window.open('https://aarwins.shop', '_blank')">
+                    <img src="assets/images/Aarwins.png" alt="AARWINS">
+                    <div class="hr-brand-content">
+                        <h3>AARWINS</h3>
+                        <p>Premium Tropical Beverage</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="hr-brand-card hr-fade-up" onclick="window.open('https://theoryofbloom.com/', '_blank')">
+                    <img src="assets/images/TOB.png" alt="Theory of Bloom">
+                    <div class="hr-brand-content">
+                        <h3>THEORY OF BLOOM</h3>
+                        <p>Premium Botanical Tea</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="hr-brand-card hr-brand-card-white hr-fade-up" onclick="window.open('https://www.trulybare.in/', '_blank')" style="background-color: #FFFFFF; color: #000000; border-color: #E8E4D9;">
+                    <img src="assets/images/Truly Bare cover.png" alt="Truly Bare" style="opacity: 1;">
+                    <div class="hr-brand-content" style="color: #000000; text-shadow: 0 0 10px #FFFFFF, 0 0 5px #FFFFFF, -1px -1px 0 #FFFFFF, 1px -1px 0 #FFFFFF, -1px 1px 0 #FFFFFF, 1px 1px 0 #FFFFFF;">
+                        <h3>TRULY BARE</h3>
+                        <p style="color: #000000; opacity: 0.8;">Soft Skincare Minimalism</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 2. CINEMATIC STUDIO PHILOSOPHY -->
+    <section class="hr-philosophy-section hr-section dark" id="philosophy">
+        <div class="hr-container">
+            <div class="hr-phil-grid">
+                <div class="hr-phil-text hr-fade-up">
+                    <h2 class="hr-phil-heading">WE SHAPE<br>PERCEPTION.</h2>
+                    <p class="hr-phil-body">Bold Edit LLP is not just a creative agency. We are partners in shaping how
+                        your brand is seen, felt, and remembered. We bring together creativity and strategy to craft
+                        visual narratives that capture attention and build desire.</p>
+                </div>
+                <div class="hr-phil-image hr-fade-up">
+                    <img src="assets/images/Cenimatic.jpeg" alt="Creative Philosophy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 3. LUXURY SERVICES SHOWCASE -->
+    <section class="hr-services-section hr-section" id="services">
+        <div class="hr-container">
+            <div class="hr-services-header hr-fade-up">
+                <h2 class="hr-massive-heading">OUR<br>EXPERTISE.</h2>
+            </div>
+            <div class="hr-services-list">
+                <div class="hr-service-item hr-fade-up" onclick="window.location='/services'">
+                    <div class="hr-service-num">01</div>
+                    <h3 class="hr-service-title">Cinematic Direction</h3>
+                    <div class="hr-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg></div>
+                </div>
+                <div class="hr-service-item hr-fade-up" onclick="window.location='/services'">
+                    <div class="hr-service-num">02</div>
+                    <h3 class="hr-service-title">Luxury Branding</h3>
+                    <div class="hr-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg></div>
+                </div>
+                <div class="hr-service-item hr-fade-up" onclick="window.location='/services'">
+                    <div class="hr-service-num">03</div>
+                    <h3 class="hr-service-title">Editorial Filmmaking</h3>
+                    <div class="hr-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg></div>
+                </div>
+                <div class="hr-service-item hr-fade-up" onclick="window.location='/services'">
+                    <div class="hr-service-num">04</div>
+                    <h3 class="hr-service-title">Digital Campaigns</h3>
+                    <div class="hr-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 4. EDITORIAL PORTFOLIO PREVIEW -->
+    <section class="hr-portfolio-section hr-section" id="portfolio">
+        <div class="hr-container">
+            <h2 class="hr-massive-heading hr-fade-up">SELECTED<br>WORKS.</h2>
+            <div class="hr-portfolio-grid">
+                <div class="hr-pf-card hr-pf-large hr-fade-up" onclick="window.location='/portfolio'"
+                    style="cursor:pointer;">
+                    <img src="assets/images/JPP06459-Edit.jpg" alt="Portfolio 1">
+                </div>
+                <div class="hr-pf-card hr-pf-tall hr-fade-up" onclick="window.location='/portfolio'"
+                    style="cursor:pointer;">
+                    <img src="assets/images/shoot.jpeg" alt="Portfolio 2">
+                </div>
+                <div class="hr-pf-card hr-pf-small hr-fade-up" onclick="window.location='/portfolio'"
+                    style="cursor:pointer;">
+                    <img src="assets/images/MZH07957-Edit.jpg" alt="Portfolio 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 5. CINEMATIC MOTION / VIDEO SECTION -->
+    <section class="hr-video-section hr-section" id="motion">
+        <div class="hr-video-wrapper">
+            <!-- Simulating video with image as per constraints -->
+            <img src="assets/images/motion.jpeg" class="hr-video-bg hr-scale-anim" alt="Cinematic Motion">
+            <div class="hr-video-overlay">
+                <h2 class="hr-video-text hr-parallax-text">Perspective IS Everything.</h2>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 6. CREATIVE PROCESS TIMELINE -->
+    <section class="hr-process-section hr-section" id="process">
+        <div class="hr-container">
+            <h2 class="hr-massive-heading hr-fade-up">THE<br>PROCESS.</h2>
+            <div class="hr-process-timeline">
+                <div class="hr-process-step hr-fade-up">
+                    <div class="hr-step-num">I</div>
+                    <h3>Discovery</h3>
+                    <p>Understanding the brand's soul.</p>
+                </div>
+                <div class="hr-process-step hr-fade-up" style="transition-delay: 0.1s;">
+                    <div class="hr-step-num">II</div>
+                    <h3>Direction</h3>
+                    <p>Crafting the cinematic vision.</p>
+                </div>
+                <div class="hr-process-step hr-fade-up" style="transition-delay: 0.2s;">
+                    <div class="hr-step-num">III</div>
+                    <h3>Production</h3>
+                    <p>Executing with precision.</p>
+                </div>
+                <div class="hr-process-step hr-fade-up" style="transition-delay: 0.3s;">
+                    <div class="hr-step-num">IV</div>
+                    <h3>Delivery</h3>
+                    <p>Deploying the masterpiece.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 7. FEATURED CAMPAIGN SHOWCASE -->
+    <section class="hr-campaign-section hr-section dark" id="campaigns">
+        <div class="hr-container hr-campaign-container">
+            <div class="hr-campaign-image hr-fade-up">
+                <img src="assets/images/hero-main.jpg" alt="Featured Campaign">
+            </div>
+            <div class="hr-campaign-info hr-fade-up">
+                <span class="hr-tag">LATEST CAMPAIGN</span>
+                <h2 class="hr-campaign-title">THE NOIR<br>COLLECTION</h2>
+                <a href="portfolio.html" class="hr-btn">EXPLORE CAMPAIGN</a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- 9. PREMIUM CONTACT SECTION -->
+    <section class="hr-contact-section hr-section" id="contact">
+        <!-- Subtle red cinematic gradient blur -->
+
+        <div class="hr-container hr-contact-container">
+
+            <div class="hr-contact-header hr-fade-up">
+                <h2 class="hr-contact-massive-title">
+                    <span class="d-block">LET'S BUILD</span>
+                    <span class="d-block">SOMETHING</span>
+                    <span class="d-block">BOLD.</span>
+                </h2>
+                <p class="hr-contact-subtext">Initiate a creative dialogue. Tell us about your vision, and our studio
+                    will craft the narrative.</p>
+            </div>
+
+            <div class="hr-contact-grid">
+
+                <!-- Form Side -->
+                <div class="hr-contact-form-side hr-fade-up" style="transition-delay: 0.1s;">
+                    <form class="hr-form" action="/contact/submit" method="POST">
+                        <div class="hr-form-row">
+                            <div class="hr-input-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="hr-input-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="hr-form-row">
+                            <div class="hr-input-group">
+                                <label for="project">Project Type</label>
+                                <input type="text" id="project" name="project" placeholder="Cinematic Campaign">
+                            </div>
+                            <div class="hr-input-group">
+                                <label for="budget">Budget (Optional)</label>
+                                <input type="text" id="budget" name="budget" placeholder="$10k - $50k">
+                            </div>
+                        </div>
+
+                        <div class="hr-input-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Describe your vision..."
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="hr-submit-btn">
+                            <span class="btn-text">START A PROJECT</span>
+                            <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Side -->
+                <div class="hr-contact-info-side hr-fade-up" style="transition-delay: 0.2s;">
+                    <div class="hr-info-card">
+                        <span class="hr-info-label">Email</span>
+                        <a href="mailto:boldeditllp@gmail.com" class="hr-info-value hr-social-link"
+                            style="font-size: 1.5rem;">boldeditllp@gmail.com</a>
+                    </div>
+                    <div class="hr-info-card">
+                        <span class="hr-info-label">Studio Location</span>
+                        <span class="hr-info-value">Coimbatore, India<br>Operating Globally</span>
+                    </div>
+                    <div class="hr-info-card">
+                        <span class="hr-info-label">Availability Status</span>
+                        <span class="hr-info-value">Accepting New Projects<br>Q3 2026</span>
+                    </div>
+                    <div class="hr-info-card hr-socials">
+                        <span class="hr-info-label">Connect</span>
+                        <div class="hr-social-links">
+                            <a href="#" class="hr-social-link">Instagram</a>
+                            <a href="#" class="hr-social-link">LinkedIn</a>
+                            <a href="#" class="hr-social-link">Vimeo</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 10. CINEMATIC FOOTER -->
+    <footer class="hr-footer-section hr-section dark">
+        <div class="hr-container hr-footer-container">
+            <div class="hr-footer-top hr-fade-up">
+                <h2 class="hr-footer-logo">BOLD EDIT</h2>
+            </div>
+            <div class="hr-footer-grid hr-fade-up">
+                <div class="hr-footer-col">
+                    <h4>STUDIO</h4>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="portfolio.html">Portfolio</a>
+                </div>
+                <div class="hr-footer-col">
+                    <h4>SOCIAL</h4>
+                    <a href="https://instagram.com" target="_blank">Instagram</a>
+                    <a href="#" target="_blank">Vimeo</a>
+                    <a href="#" target="_blank">LinkedIn</a>
+                </div>
+                <div class="hr-footer-col">
+                    <h4>CONTACT</h4>
+                    <p>Coimbatore, India</p>
+                    <a href="mailto:boldeditllp@gmail.com">boldeditllp@gmail.com</a>
+                </div>
+                <div class="hr-footer-col">
+                    <h4>INQUIRIES</h4>
+                    <p>+91 90034 73337</p>
+                </div>
+            </div>
+            <div class="hr-footer-bottom">
+                <p>&copy; 2026 Bold Edit LLP. All rights reserved.</p>
+                <p>Designed with luxury in mind.</p>
+            </div>
+        </div>
+    </footer>
+
+    </main>
+
+    <!-- JS â€” load order matters -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/smooth-scroll.js"></script>
+    <script src="assets/js/global.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/popup.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- Fail-safe visibility script -->
+    <script>
+        window.addEventListener('load', () => {
+            // If loader still visible after 4.5s (2.4s delay + 1.4s duration + buffer), force dismiss
+            setTimeout(() => {
+                const loader = document.getElementById('pageLoader');
+                if (loader && !loader.classList.contains('done')) {
+                    console.warn('Page loader stuck. Forcing dismissal...');
+                    loader.style.transition = 'opacity 1s ease, visibility 1s';
+                    loader.style.opacity = '0';
+                    loader.style.visibility = 'hidden';
+                    loader.classList.add('done');
+                    
+                    // Force reveal hidden elements
+                    document.querySelectorAll('.line-inner').forEach(el => {
+                        el.style.transform = 'none';
+                    });
+                    document.querySelectorAll('.cta-btn, .hero-stats-card, .portfolio-card, .brand-panel, .service-card').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                }
+            }, 5000);
+        });
+    </script>
+
+    <!-- GSAP Custom Animations for Redesign -->
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Fade Up Elements
+                const fadeUps = document.querySelectorAll('.hr-fade-up');
+                fadeUps.forEach(elem => {
+                    gsap.fromTo(elem,
+                        { opacity: 0, y: 50 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1,
+                            ease: "power3.out",
+                            scrollTrigger: {
+                                trigger: elem,
+                                start: "top 85%",
+                            }
+                        }
+                    );
+                });
+
+                // Parallax Text
+                const parallaxText = document.querySelector('.hr-parallax-text');
+                if (parallaxText) {
+                    // Calculate how far to move: total text width minus the viewport width (plus some padding)
+                    let moveDistance = () => -(parallaxText.scrollWidth - window.innerWidth + 150);
+
+                    gsap.to(parallaxText, {
+                        x: moveDistance,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: ".hr-video-section",
+                            start: "top top",
+                            end: "+=150%", // Pins for 1.5x the screen height, making the scroll extremely slow
+                            pin: true,
+                            scrub: 2,
+                            invalidateOnRefresh: true // Recalculates if window resizes
+                        }
+                    });
+                }
+
+                // Background Scale
+                const bgScale = document.querySelector('.hr-scale-anim');
+                if (bgScale) {
+                    gsap.to(bgScale, {
+                        scale: 1.1,
+                        scrollTrigger: {
+                            trigger: ".hr-video-section",
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: true
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const hrForm = document.querySelector('.hr-form');
+            if (hrForm) {
+                hrForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const project = document.getElementById('project').value;
+                    const budget = document.getElementById('budget').value;
+                    const message = document.getElementById('message').value;
+                    
+                    const recipient = "boldeditllp@gmail.com";
+                    const subject = encodeURIComponent(`Project Inquiry from ${name}`);
+                    
+                    let body = `Name: ${name}\n`;
+                    body += `Email: ${email}\n`;
+                    body += `Project Type: ${project}\n`;
+                    body += `Budget: ${budget}\n\n`;
+                    body += `Message:\n${message}`;
+                    
+                    const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(body)}`;
+                    window.location.href = mailtoUrl;
+                });
+            }
+
+            document.querySelectorAll('a[href^="/#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (window.location.pathname === '/' || window.location.pathname === '/home.html') {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(2);
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            if (typeof lenis !== 'undefined') {
+                                lenis.scrollTo(targetElement);
+                            } else {
+                                targetElement.scrollIntoView({ behavior: 'smooth' });
+                            }
+                            history.pushState(null, null, '/#' + targetId);
+                        } else {
+                            window.location.href = this.getAttribute('href');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

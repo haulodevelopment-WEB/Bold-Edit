@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Bold Edit</title>
+    <meta name="description" content="Explore Bold Edit's bespoke services: Web & App Development, Performance Marketing, Social Media Management, and Editorial Production.">
+    <meta name="theme-color" content="#6B1421">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/services.css">
+    <link rel="stylesheet" href="assets/css/services-page.css">
+    <link rel="stylesheet" href="assets/css/inner-navbar.css">
+
+    <!-- Lenis & GSAP -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="inner-page">
+
+    <div></div>
+    <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-brand">
+        <div class="nav-brand-badge">
+            <img src="assets/images/logo.png" alt="Bold Edit Logo" style="height: 30px; width: auto; display: block;">
+        </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"          class="nav-link nav-link-text">Home</a></li>
+        <li><a href="about.html"     class="nav-link nav-link-text">About</a></li>
+        <li><a href="services.html"  class="nav-link nav-link-text">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link nav-link-text">Portfolio</a></li>
+        <li><a href="/#contact"  class="nav-link nav-link-text">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>
+    <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close-btn" id="mobileClose" aria-label="Close menu">✕</button>
+    <ul class="mobile-nav-links">
+        <li><a href="index.html"          class="mobile-nav-link">Home</a></li>
+        <li><a href="about.html"     class="mobile-nav-link">About</a></li>
+        <li><a href="services.html"  class="mobile-nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="mobile-nav-link">Portfolio</a></li>
+        <li><a href="/#contact"   class="mobile-nav-link">Contact</a></li>
+    </ul>
+</div>
+    <div id="pageLoader">
+    <div class="loader-inner">
+        <div class="loader-line-wrap">
+            <p class="loader-brand" id="loaderBrand">BOLD EDIT</p>
+        </div>
+        <p class="loader-tagline">LLP &mdash; Creative Studio</p>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loaderBar"></div>
+        </div>
+    </div>
+</div>
+
+    <main>
+
+    <!-- 1. Cinematic Services Hero -->
+    <section class="sp-section sp-hero" id="spHero">
+        <div class="sp-container sp-hero-grid">
+            <div class="sp-hero-left">
+                <h1 class="sp-hero-heading">
+                    <span class="sp-line-wrap"><span class="sp-line-inner">WE CREATE</span></span>
+                    <span class="sp-line-wrap"><span class="sp-line-inner sp-line-gold">VISUAL</span></span>
+                    <span class="sp-line-wrap"><span class="sp-line-inner">IMPACT.</span></span>
+                </h1>
+                <p class="sp-hero-sub">
+                    From luxury branding to cinematic production, Bold Edit LLP builds immersive brand experiences designed to influence, engage and convert.
+                </p>
+            </div>
+            <div class="sp-hero-right">
+                <img id="spHeroImg" class="sp-hero-img" src="assets/images/1st-section.jpeg" alt="Cinematic Visual Impact">
+                <div class="sp-hero-overlay"></div>
+            </div>
+        </div>
+        <div class="sp-hero-scroll-hint">
+            <span class="sp-scroll-line"></span>
+            <span class="sp-scroll-text">Explore Services</span>
+        </div>
+    </section>
+
+    <!-- 2. Service Philosophy Section -->
+    <section class="sp-section sp-philosophy" id="spPhilosophy">
+        <div class="sp-container">
+            <p class="sp-section-label">Our Philosophy</p>
+            <h2 class="sp-philosophy-heading">Every service we provide is an architectural pillar to your brand's legacy.</h2>
+            <p class="sp-philosophy-body">
+                We do not view services as isolated deliverables. Whether it's a high-end architectural shoot or a precision-targeted performance marketing campaign, we treat every output as a vital part of a larger cinematic universe.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Modular Services Showcase -->
+    <section class="sp-section sp-showcase" id="spShowcase">
+        <div class="sp-container">
+            <div class="sp-showcase-header">
+                <p class="sp-section-label" style="color:var(--clr-black); opacity:0.6;">Expertise</p>
+                <div class="sp-showcase-title-wrap">
+                    <span class="sp-line-wrap"><span class="sp-showcase-title" style="display:block">CINEMATIC</span></span>
+                    <span class="sp-line-wrap"><span class="sp-showcase-title" style="display:block">CAPABILITIES.</span></span>
+                </div>
+            </div>
+
+            <div class="sp-grid">
+                
+                                <div class="sp-card sp-card-lg">
+                    <div class="sp-card-img-wrap">
+                        <img src="assets/images/WebandApp.png" alt="Web &amp; App Development" class="sp-card-img">
+                    </div>
+                    <div class="sp-card-content">
+                        <h3 class="sp-card-title">Web &amp; App Development</h3>
+                        <p class="sp-card-desc">We build premium bespoke websites and mobile applications for local and foreign clients, combining high-end design with robust digital architecture.</p>
+                    </div>
+                </div>
+                <div class="sp-card sp-card-sm">
+                    <div class="sp-card-img-wrap">
+                        <img src="assets/images/performence.png" alt="Performance Marketing" class="sp-card-img">
+                    </div>
+                    <div class="sp-card-content">
+                        <h3 class="sp-card-title">Performance Marketing</h3>
+                        <p class="sp-card-desc">Data-driven growth strategies for luxury brands seeking high-end conversion and elite positioning.</p>
+                    </div>
+                </div>
+                <div class="sp-card sp-card-sm">
+                    <div class="sp-card-img-wrap">
+                        <img src="assets/images/Socialmedia.png" alt="Social Media Management" class="sp-card-img">
+                    </div>
+                    <div class="sp-card-content">
+                        <h3 class="sp-card-title">Social Media Management</h3>
+                        <p class="sp-card-desc">A curated digital presence that transforms followers into brand advocates through premium editorial content.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Cinematic Process Section -->
+    <section class="sp-section sp-process" id="spProcess">
+        <div class="sp-container">
+            <p class="sp-section-label">Creative Workflow</p>
+            <h2 class="sp-process-title">The Methodology.</h2>
+            
+            <div class="sp-process-grid">
+                <div class="sp-process-item">
+                    <div class="sp-process-num">01</div>
+                    <div class="sp-process-name">Immersion</div>
+                    <div class="sp-process-desc">Deep-diving into the brand's DNA, market position, and unarticulated aspirations.</div>
+                </div>
+                <div class="sp-process-item">
+                    <div class="sp-process-num">02</div>
+                    <div class="sp-process-name">Strategy</div>
+                    <div class="sp-process-desc">Formulating a precise visual and performance blueprint to guarantee impact.</div>
+                </div>
+                <div class="sp-process-item">
+                    <div class="sp-process-num">03</div>
+                    <div class="sp-process-name">Execution</div>
+                    <div class="sp-process-desc">Cinematic production, capturing assets with an uncompromising editorial standard.</div>
+                </div>
+                <div class="sp-process-item">
+                    <div class="sp-process-num">04</div>
+                    <div class="sp-process-name">Deployment</div>
+                    <div class="sp-process-desc">Strategic distribution across channels to maximize reach, engagement, and conversion.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Premium CTA Section -->
+    <section class="sp-section sp-cta-section" id="spCta">
+        <div class="sp-container">
+            <h2 class="sp-cta-massive">
+                <span class="sp-cta-line-wrap"><span class="sp-cta-line-inner">ELEVATE</span></span>
+                <span class="sp-cta-line-wrap"><span class="sp-cta-line-inner">YOUR</span></span>
+                <span class="sp-cta-line-wrap"><span class="sp-cta-line-inner" style="color:var(--clr-gold)">PRESENCE.</span></span>
+            </h2>
+            <p class="sp-cta-sub">
+                Partner with Bold Edit LLP to transform your brand into a cinematic experience.
+            </p>
+            <a href="/#contact" class="sp-cta-btn">
+                Initiate Project
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h12M9 3l6 6-6 6"/></svg>
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer" id="footer">
+    <a href="index.html" class="footer-brand">
+        <img src="assets/images/logo.png" alt="Bold Edit Logo" style="height: 48px; width: auto; display: block; mix-blend-mode: multiply;">
+    </a>
+    
+    <div class="footer-links">
+        <a href="https://instagram.com" target="_blank" class="footer-link">Instagram</a>
+        <a href="https://wa.me/919003473337" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+
+    <div class="footer-copy">
+        &copy; <script>document.write(new Date().getFullYear())</script> Bold Edit LLP. All rights reserved.
+    </div>
+</footer>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/smooth-scroll.js"></script>
+    <script src="assets/js/global.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/popup.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- Fail-safe visibility script -->
+    <script>
+        window.addEventListener('load', () => {
+            // If loader still visible after 4.5s (2.4s delay + 1.4s duration + buffer), force dismiss
+            setTimeout(() => {
+                const loader = document.getElementById('pageLoader');
+                if (loader && !loader.classList.contains('done')) {
+                    console.warn('Page loader stuck. Forcing dismissal...');
+                    loader.style.transition = 'opacity 1s ease, visibility 1s';
+                    loader.style.opacity = '0';
+                    loader.style.visibility = 'hidden';
+                    loader.classList.add('done');
+                    
+                    // Force reveal hidden elements
+                    document.querySelectorAll('.line-inner').forEach(el => {
+                        el.style.transform = 'none';
+                    });
+                    document.querySelectorAll('.cta-btn, .hero-stats-card, .portfolio-card, .brand-panel, .service-card').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                }
+            }, 5000);
+        });
+    </script>
+    <script src="assets/js/services-page.js"></script>
+    <script src="assets/js/inner-navbar.js"></script>
+
+</body>
+</html>
